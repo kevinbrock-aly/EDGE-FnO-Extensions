@@ -1,0 +1,5 @@
+BuildModelResult.*
+CompileLabels.xml
+bin/
+Resources/
+XppMetadata/
