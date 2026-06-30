@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<AxClass xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+	<Name>PIPProdBOMForm_Extension</Name>
+	<SourceCode>
+		<Declaration><![CDATA[
+[ExtensionOf(formStr(ProdBOM))]
+public final class PIPProdBOMForm_Extension
+{
+}
+]]></Declaration>
+		<Methods>
+			<Method>
+				<Name>PIPDocuRef_TypeId_OnLookup</Name>
+				<Source><![CDATA[
+    [FormControlEventHandler(formControlStr(ProdBOM, PIPDocuRef_TypeId), FormControlEventType::Lookup)]
+    public static void PIPDocuRef_TypeId_OnLookup(FormControl sender, FormControlEventArgs e)
+    {
+        DocuType::lookupDocuTypeNote(sender);
+
+        FormControlCancelableSuperEventArgs ce = e as FormControlCancelableSuperEventArgs;
+        ce.CancelSuperCall();
+    }
+
+]]></Source>
+			</Method>
+			<Method>
+				<Name>PIPProdBOM_OnActivated</Name>
+				<Source><![CDATA[
+    [FormDataSourceEventHandler(formDataSourceStr(ProdBOM, ProdBOM), FormDataSourceEventType::Activated)]
+    public void PIPProdBOM_OnActivated(FormDataSource sender, FormDataSourceEventArgs e)
+    {
+        boolean editWorkInstructions = ProdBOM.prodTable().ProdStatus != ProdStatus::Completed;
+        
+        PIPDocuRef_ds.allowCreate(editWorkInstructions);
+        PIPDocuRef_ds.allowEdit(editWorkInstructions);
+        PIPDocuRef_ds.allowDelete(editWorkInstructions);
+    }
+
+]]></Source>
+			</Method>
+		</Methods>
+	</SourceCode>
+</AxClass>

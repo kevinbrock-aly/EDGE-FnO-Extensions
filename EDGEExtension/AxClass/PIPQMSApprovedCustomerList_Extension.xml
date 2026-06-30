@@ -133,7 +133,7 @@ public final class PIPQMSApprovedCustomerList_Extension
     /// <returns>
     ///     A <c>TmpPIPApprovedItems</c> table with a list of the approved items.
     /// </returns>
-    server static TmpPIPApprovedItems pipGetApprovedItems(
+    static TmpPIPApprovedItems pipGetApprovedItems(
         CustTable           _custTable,
         ValidFromDate       _startDate,
         ValidToDate         _endDate = dateNull(),
