@@ -15,11 +15,13 @@ Microsoft recently removed the approved customer list item lookup functionality 
 
 This extension is provided **as-is**, without warranty or support. Use it as a reference or starting point and validate it thoroughly in a non-production environment before deploying.
 
+This extension also restores the **Work Instructions** fast tab on the **BOM (Formula)** and **Production BOM** forms, which Microsoft removed from the Advanced Quality Management module. The tab surfaces attached document references directly on each BOM line, with edit access controlled by the BOM's approval status or the production order's completion state.
+
 **Deployment compatibility:**
 
 - This extension **can** be deployed alongside the **EDGE to AQMS Migration** module.
 - This extension **cannot** be deployed if the original **EDGE for Operations** modules are present, as conflicts will occur.
-- This extension should only be deployed **after** Microsoft releases the update that removes the ACL item lookup functionality from the Advanced Quality Management (AQMS) module. Deploying it before that update is applied may result in duplicate or conflicting behavior.
+- This extension should only be deployed **after** Microsoft releases the update that removes the related functionality from the Advanced Quality Management (AQMS) module. Deploying it before that update is applied may result in duplicate or conflicting behavior.
 
 ---
 
@@ -87,6 +89,25 @@ Event handlers on the `ItemId` form control intercept the standard lookup on thr
 
 Each handler checks `pipShouldSkipACLItemLookup` first, then calls `pipExistValidForCustomer`. If the customer is on the ACL, the standard lookup is cancelled and `pipItemLookup` opens the custom form instead.
 
+### 6. Work Instructions fast tab — BOM (Formula) form
+
+A **Work Instructions** fast tab (`PIPDocuRef`) is added to the `BOMTable` form. It displays document references (`DocuRef`) attached to the current BOM line and allows users to create, edit, and delete entries inline.
+
+| Column shown | Source field |
+|---|---|
+| Created date/time | `DocuRef.createdDateTime` |
+| Type | `DocuRef.TypeId` (restricted to Note-type document types via `DocuType::lookupDocuTypeNote`) |
+| Name | `DocuRef.Name` |
+| Notes | `DocuRef.Notes` |
+
+Edit access is controlled by the BOM's approval state: create, edit, and delete are disabled when **BOM parameters → Block editing** is enabled and the BOM version is already approved.
+
+### 7. Work Instructions fast tab — Production BOM form
+
+A **Work Instructions** fast tab (`PIPWorkInstructions`) is added to the `ProdBOM` form. It surfaces the same `DocuRef`-backed work instructions for each production BOM line.
+
+Edit access is locked once the production order reaches **Completed** status; all three data-source operations (create, edit, delete) are disabled at that point.
+
 ---
 
 ## Data objects
@@ -97,6 +118,10 @@ Each handler checks `pipShouldSkipACLItemLookup` first, then calls `pipExistVali
 | `PIP2ACLItemLookupMethod` | Enum | Lookup mode: `Standard`, `AllItemsFirst`, `Hide` |
 | `smmParametersTable.EDGEExtension` | Table extension | Adds `PIP2ACLItemLookupMethod` field to Sales & Marketing parameters |
 | `smmParameters.EDGEExtension` | Form extension | Adds the lookup method combo box to the parameters UI |
+| `BOM.EDGEExtension` | Table extension | Adds a `PIPDocuRef` relation to `DocuRef` (by RecId/TableId/dataAreaId) |
+| `ProdBOM.EDGEExtension` | Table extension | Adds a `PIPDocuRef` relation to `DocuRef` (by RecId/TableId/dataAreaId) |
+| `BOMTable.EDGEExtension` | Form extension | Adds the Work Instructions fast tab and `PIPDocuRef` data source to the BOM (Formula) form |
+| `ProdBOM.EDGEExtension` | Form extension | Adds the Work Instructions fast tab and `PIPDocuRef` data source to the Production BOM form |
 
 ---
 
@@ -113,3 +138,5 @@ Each handler checks `pipShouldSkipACLItemLookup` first, then calls `pipExistVali
 | `PIPSalesTableForm_Extension` | `SalesTable` (form) | Intercepts ItemId lookup on sales orders |
 | `PIPSalesQuotationTableForm_Extension` | `SalesQuotationTable` (form) | Intercepts ItemId lookup on sales quotations |
 | `PIPSalesAgreementDataSourceEventHandler` | — (static class) | Intercepts ItemId lookup on sales agreements |
+| `PIPBOMTableForm_Extension` | `BOMTable` (form) | Renders Work Instructions tab; controls edit access based on BOM approval + BlockEditing parameter |
+| `PIPProdBOMForm_Extension` | `ProdBOM` (form) | Renders Work Instructions tab; controls edit access based on production order completion status |
