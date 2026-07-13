@@ -9,15 +9,19 @@
 
 ## Overview
 
-This Dynamics 365 Finance & Operations X++ extension enhances the standard **Advanced Quality Management (AQM) Approved Customer List** feature. It adds a configurable item lookup mode, a custom approved-items lookup form, and ACL validation helpers used across sales orders, sales quotations, and sales agreements.
+This Dynamics 365 Finance & Operations X++ extension enhances the standard **Advanced Quality Management** to add migrated functionality recently removed from the module. This extension can be used to restore that lost behavior.
 
-Microsoft recently removed the approved customer list item lookup functionality from the Advanced Quality Management module. This extension can be used to restore that behavior, giving users the ability to look up only items approved for a customer when entering lines on sales orders, sales quotations, and sales agreements.
+This extension module includes two extensions:
 
-This extension is provided **as-is**, without warranty or support. Use it as a reference or starting point and validate it thoroughly in a non-production environment before deploying.
+- For **Approved Customer List**, it adds a configurable item lookup mode, a custom approved-items lookup form, and ACL validation helpers used across sales orders, sales quotations, and sales agreements. This gives  users the ability to look up only items approved for a customer when entering lines on these forms.
 
-This extension also restores the **Work Instructions** fast tab on the **BOM (Formula)** and **Production BOM** forms, which Microsoft removed from the Advanced Quality Management module. The tab surfaces attached document references directly on each BOM line, with edit access controlled by the BOM's approval status or the production order's completion state.
+- This module also restores the **Work Instructions** fast tab on the **BOM (Formula)** and **Production BOM** forms. The tab surfaces attached document references directly on each BOM line, with edit access controlled by the BOM's approval status or the production order's completion state.
 
-**Deployment compatibility:**
+**Warranty Statement**
+
+This extension is provided **as-is**, without warranty, maintenance, updates, or technical support. It is supplied solely as a reference implementation to help customers understand and potentially recreate functionality that is no longer included in the standard product. Customers are responsible for reviewing, testing, validating, securing, and maintaining any use of this extension within their own environments. This code as not been certified for all customer scenarios and should be thoroughly evaluated in a non-production environment before deployment. Any future compatibility with product updates, platform changes, or third-party solutions with this extension is not guaranteed and is customer's own responsibility.
+
+**Deployment Compatibility**
 
 - This extension **can** be deployed alongside the **EDGE to AQMS Migration** module.
 - This extension **cannot** be deployed if the original **EDGE for Operations** modules are present, as conflicts will occur.
