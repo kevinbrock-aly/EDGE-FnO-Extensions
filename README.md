@@ -1,4 +1,4 @@
-# EDGEExtension — Approved Customer List (ACL) Enhancements
+# EDGEExtension &mdash; Extension for Dynamics 365 for Finance and Operations
 
 **Publisher:** Alithya Fullscope  
 **Version:** 1.0.0  
